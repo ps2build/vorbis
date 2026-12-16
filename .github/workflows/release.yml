@@ -26,11 +26,13 @@ jobs:
           ps2dev: /opt/ps2dev
           components: toolchain,cmake,ninja,sdk-core,llvm-toolchain
 
+      # Change OGG_TAG to build against another ogg release.
       - name: Fetch ogg packages
         env:
           GH_TOKEN: ${{ github.token }}
+          OGG_TAG: v2026.11.11
         run: |
-          release="$(gh api repos/ps2build/ogg/releases/latest)"
+          release="$(gh api "repos/ps2build/ogg/releases/tags/$OGG_TAG")"
           for set in gcc llvm; do
             asset_url="$(printf '%s' "$release" |
               jq -r --arg set "$set" '[.assets[] | select(.name | test("^ogg-.*-" + $set + "\\.zip$")) | .browser_download_url][0]')"
