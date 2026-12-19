@@ -30,7 +30,7 @@ jobs:
       - name: Fetch ogg packages
         env:
           GH_TOKEN: ${{ github.token }}
-          OGG_TAG: v2026.11.11
+          OGG_TAG: v2026.12.18
         run: |
           release="$(gh api "repos/ps2build/ogg/releases/tags/$OGG_TAG")"
           for set in gcc llvm; do
