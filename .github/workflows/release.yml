@@ -19,7 +19,7 @@ jobs:
           echo "Release must run on a v* tag, not $GITHUB_REF" >&2
           exit 1
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - uses: ps2build/setup-sdk@aa8619b0ee7f611b5497cba7aab1c054ad0f738b
         with:
